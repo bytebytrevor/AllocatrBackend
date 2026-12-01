@@ -82,7 +82,9 @@ wwwroot/lib/
 .dotnet/
 
 # Entity Framework migrations
-Migrations/
+# Migrations/
 
 # Docker files
 docker-compose.override.yml
+
+.fake
