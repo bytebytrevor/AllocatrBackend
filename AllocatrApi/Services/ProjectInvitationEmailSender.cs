@@ -33,7 +33,7 @@ public sealed class ProjectInvitationEmailSender(
             return;
 
         var recipient = await users.FindByIdAsync(allocatUserId.ToString());
-        if (recipient is null || string.IsNullOrWhiteSpace(recipient.Email))
+        if (recipient is null || !recipient.EmailProjectInvitations || string.IsNullOrWhiteSpace(recipient.Email))
             return;
         var client = await users.FindByIdAsync(ownerId.ToString());
         var clientName = string.IsNullOrWhiteSpace(client?.FullName)
@@ -106,7 +106,7 @@ public sealed class ProjectInvitationEmailSender(
             return;
 
         var client = await users.FindByIdAsync(response.OwnerId.ToString());
-        if (client is null || string.IsNullOrWhiteSpace(client.Email))
+        if (client is null || !client.EmailInvitationResponses || string.IsNullOrWhiteSpace(client.Email))
             return;
 
         var clientName = string.IsNullOrWhiteSpace(client.FullName)
@@ -158,7 +158,7 @@ public sealed class ProjectInvitationEmailSender(
         if (item == null)
             return;
         var recipient = await users.FindByIdAsync(recipientId.ToString());
-        if (recipient == null || string.IsNullOrWhiteSpace(recipient.Email))
+        if (recipient == null || !recipient.EmailProjectChanges || string.IsNullOrWhiteSpace(recipient.Email))
             return;
         var cancelled = item.Kind == "project-cancelled";
         if (!cancelled && item.Kind != "allocat-left")

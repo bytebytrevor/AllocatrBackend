@@ -19,6 +19,9 @@ public class AllocatrUser : IdentityUser<Guid>
     public Guid? AvatarFileId { get; set; }
     public DateTime CreatedAt { get; set; }
     public bool IsAllocat { get; set; } = false;
+    public bool EmailProjectInvitations { get; set; } = true;
+    public bool EmailInvitationResponses { get; set; } = true;
+    public bool EmailProjectChanges { get; set; } = true;
     public AllocatProfile? AllocatProfile { get; set; }
     public ICollection<TaskComment> TaskComments { get; set; } = new List<TaskComment>();
     public ICollection<TaskItem> AssignedTasks { get; set; } = new List<TaskItem>();
